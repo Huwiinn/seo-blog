@@ -1,4 +1,5 @@
 import { CATEGORIES, type CategoryId } from "@/constant";
+import { HOME_READING_ORDER } from "@/constant/home";
 import type { PostCard, SiteData } from "@/lib/posts/types";
 
 export function postsOf(site: SiteData, category: CategoryId): PostCard[] {
@@ -52,3 +53,36 @@ export const CATEGORY_TABS = [
   { id: "all", label: "전체" },
   ...CATEGORIES.map((category) => ({ id: category.id as string, label: category.label as string })),
 ];
+
+/** 주소 목록 순서대로 발행 글을 찾는다. 발행되지 않은 주소는 건너뛴다. */
+export function pickPosts(site: SiteData, slugs: readonly string[]): PostCard[] {
+  const bySlug = new Map(site.posts.map((post) => [post.slug, post]));
+  return slugs.flatMap((slug) => bySlug.get(slug) ?? []);
+}
+
+/** 가장 최근에 발행하거나 고친 글의 날짜 (홈의 "마지막 업데이트") */
+export function lastUpdated(site: SiteData): string | null {
+  let latest: string | null = null;
+  for (const post of site.posts) {
+    const value = post.modifiedAt ?? post.publishedAt;
+    if (value && (!latest || new Date(value) > new Date(latest))) latest = value;
+  }
+  return latest;
+}
+
+/**
+ * 홈 "먼저 읽으면 좋은 글"과 하단 링크에 싣는 추천 글.
+ * 발행일 순서가 아니라 읽기 좋은 주제 순서(HOME_READING_ORDER)로 늘어놓는다.
+ */
+export function readFirstPosts(site: SiteData, limit = 4): PostCard[] {
+  const rank = (post: PostCard) => {
+    const index = HOME_READING_ORDER.indexOf(post.category);
+    return index === -1 ? HOME_READING_ORDER.length : index;
+  };
+  return site.posts
+    .filter((post) => post.featured)
+    .map((post, index) => ({ post, index }))
+    .sort((a, b) => rank(a.post) - rank(b.post) || a.index - b.index)
+    .slice(0, limit)
+    .map((entry) => entry.post);
+}

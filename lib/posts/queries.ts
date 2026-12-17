@@ -5,6 +5,7 @@ import { cache } from "react";
 import type { CategoryId } from "@/constant";
 import { getDb, posts, type PostRow } from "@/lib/db";
 import { toPostArticle, toPostCard } from "./mappers";
+import { pickRelated } from "./related";
 import type { PostArticle, PostCard, SiteData } from "./types";
 
 /** 발행 글 전체 (최신순). 한 요청 안에서는 한 번만 조회한다. */
@@ -51,17 +52,9 @@ export const getPostBySlug = cache((slug: string): PostArticle | null => {
   return row ? toPostArticle(row) : null;
 });
 
-/** 같은 카테고리 → 태그가 겹치는 글 → 최신 글 순으로 관련 글을 고른다. */
+/** 관련 글 후보를 관련도순으로 돌려준다. 기준은 lib/posts/related.ts. */
 export function getRelatedPosts(post: PostCard, limit = 3): PostCard[] {
-  const others = getPublishedPosts().filter((item) => item.id !== post.id);
-  const score = (item: PostCard) =>
-    (item.category === post.category ? 10 : 0) +
-    item.tags.filter((tag) => post.tags.includes(tag)).length;
-  return others
-    .map((item, index) => ({ item, index, score: score(item) }))
-    .sort((a, b) => b.score - a.score || a.index - b.index)
-    .slice(0, limit)
-    .map((entry) => entry.item);
+  return pickRelated(post, getPublishedPosts(), limit);
 }
 
 /** 같은 카테고리 안에서의 이전(더 오래된)·다음(더 최근) 글 */

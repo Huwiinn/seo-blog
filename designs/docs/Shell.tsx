@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { MenuToggle } from "@/components/ui/MenuToggle";
 import { CATEGORIES, SITE } from "@/constant";
-import { groupByCategory } from "../data";
+import { FEED_PATH } from "@/lib/seo/rss";
+import { groupByCategory, readFirstPosts } from "../data";
 import type { ShellProps } from "../types";
 
 export function Shell({ links, site, current, children }: ShellProps) {
   const year = new Date().getFullYear();
+  const featured = readFirstPosts(site);
 
   return (
     <div className="docs" data-design="docs">
@@ -117,6 +119,47 @@ export function Shell({ links, site, current, children }: ShellProps) {
             {children}
           </main>
           <footer className="docs-footer">
+            {/* 모든 페이지 하단에서 주제·대표 글로 바로 갈 수 있게 하는 사이트 링크 */}
+            <nav className="docs-footer__nav" aria-label="사이트 링크">
+              <div>
+                <p className="docs-footer__title">주제</p>
+                <ul>
+                  {CATEGORIES.map((category) => (
+                    <li key={category.id}>
+                      <Link href={links.category(category.id)}>
+                        {category.label} · {category.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {featured.length > 0 && (
+                <div>
+                  <p className="docs-footer__title">먼저 읽으면 좋은 글</p>
+                  <ul>
+                    {featured.map((post) => (
+                      <li key={post.id}>
+                        <Link href={links.post(post.slug)}>{post.title}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <div>
+                <p className="docs-footer__title">바로 가기</p>
+                <ul>
+                  <li>
+                    <Link href={links.home}>홈</Link>
+                  </li>
+                  <li>
+                    <Link href={links.posts}>전체 글</Link>
+                  </li>
+                  <li>
+                    <a href={FEED_PATH}>RSS 피드</a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
             <p>{SITE.description}</p>
             <p>
               Copyright © {year} {SITE.name}. All rights reserved.

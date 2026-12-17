@@ -34,7 +34,7 @@ export default async function DesignPostPage({ params }: PageProps) {
       links={galleryLinks(theme.id)}
       site={getSiteData()}
       post={post}
-      related={getRelatedPosts(post)}
+      related={getRelatedPosts(post, 5)}
       previous={previous}
       next={next}
     />

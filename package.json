@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "prebuild": "tsx scripts/db-check.ts",
+    "prebuild": "tsx scripts/db-check.ts && tsx scripts/fetch-views.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -17,7 +17,8 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "db:seed": "tsx scripts/seed.ts",
     "db:check": "tsx scripts/db-check.ts",
-    "posts:import": "tsx scripts/import-posts.ts"
+    "posts:import": "tsx scripts/import-posts.ts",
+    "views:fetch": "tsx scripts/fetch-views.ts"
   },
   "dependencies": {
     "@next/third-parties": "^16.4.6",

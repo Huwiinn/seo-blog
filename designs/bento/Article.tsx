@@ -87,7 +87,7 @@ export function Article({ links, post, related }: ArticleProps) {
               </Link>
             </div>
             <div className="bn-posts">
-              {related.map((item) => (
+              {related.slice(0, 3).map((item) => (
                 <div key={item.id} className="bn-posts__item">
                   <PostTile post={item} links={links} />
                 </div>

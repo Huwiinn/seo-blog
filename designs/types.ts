@@ -43,10 +43,16 @@ export interface ListingProps extends BaseProps {
 
 export interface ArticleProps extends BaseProps {
   post: PostArticle;
+  /** 관련 글 후보(관련도순, 최대 5개). 시안이 필요한 만큼 잘라 쓴다. */
   related: PostCard[];
   /** 같은 카테고리의 이전(더 오래된)·다음(더 최근) 글 */
   previous: PostCard | null;
   next: PostCard | null;
+  /**
+   * GA4 누적 조회수. 운영 글 페이지만 빌드할 때 넣는다.
+   * 없으면(시안 갤러리·에디터 미리보기·GA4 미설정) 조회수를 표시하지 않는다.
+   */
+  views?: number;
 }
 
 /**

@@ -6,11 +6,15 @@ import { TocList } from "@/components/post/Toc";
 import { TocSpy } from "@/components/post/TocSpy";
 import { getCategory } from "@/constant";
 import { buildToc } from "@/lib/content/toc";
-import { toDateAttr } from "@/lib/format";
+import { formatCount, toDateAttr } from "@/lib/format";
 import type { ArticleProps } from "../types";
 
-export function Article({ links, post, previous, next }: ArticleProps) {
+export function Article({ links, post, related, previous, next, views }: ArticleProps) {
   const category = getCategory(post.category);
+  // 바로 아래 이전·다음 글과 겹치지 않는 글만 고른다.
+  const readNext = related
+    .filter((item) => item.id !== previous?.id && item.id !== next?.id)
+    .slice(0, 3);
   const toc = buildToc(post.outline);
   const updated =
     post.publishedAt &&
@@ -50,6 +54,7 @@ export function Article({ links, post, previous, next }: ArticleProps) {
             </>
           )}
           {" · "}읽는 시간 {post.readingMinutes}분
+          {views ? <>{" · "}조회 {formatCount(views)}</> : null}
         </p>
         <PreferredSourceLink className="docs-preferred-source" />
 
@@ -77,6 +82,22 @@ export function Article({ links, post, previous, next }: ArticleProps) {
               <li key={tag}>{tag}</li>
             ))}
           </ul>
+        )}
+
+        {readNext.length > 0 && (
+          <section className="docs-related" aria-labelledby="docs-related-title">
+            <h2 id="docs-related-title" className="docs-related__title">
+              함께 읽으면 좋은 글
+            </h2>
+            <ul>
+              {readNext.map((item) => (
+                <li key={item.id}>
+                  <Link href={links.post(item.slug)}>{item.title}</Link>
+                  {item.summary && <p>{item.summary}</p>}
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {(previous || next) && (

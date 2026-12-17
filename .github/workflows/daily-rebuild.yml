@@ -1,0 +1,32 @@
+# 매일 한 번 운영 사이트를 다시 빌드한다.
+# 조회수는 빌드할 때 GA4에서 받아 오므로, 글을 발행하지 않는 날에도 숫자가 갱신되게 한다.
+#
+# 준비: Vercel 프로젝트 → Settings → Git → Deploy Hooks에서 main 브랜치용 훅을 만들고,
+#       GitHub 저장소 → Settings → Secrets and variables → Actions에
+#       VERCEL_DEPLOY_HOOK_URL 이름으로 그 주소를 넣는다.
+# 예약 실행(schedule)은 기본 브랜치(main)에 있는 워크플로만 동작한다.
+name: Daily rebuild
+
+on:
+  schedule:
+    # 매일 06:00 KST (= 21:00 UTC). GA4가 전날 데이터를 처리한 뒤에 돌린다.
+    - cron: "0 21 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::warning::VERCEL_DEPLOY_HOOK_URL 시크릿이 없어 건너뜁니다."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Vercel 배포를 요청했습니다."

@@ -83,7 +83,7 @@ export function Article({ links, post, related }: ArticleProps) {
               </Link>
             </div>
             <div className="nr-grid">
-              {related.map((item) => (
+              {related.slice(0, 3).map((item) => (
                 <Tile key={item.id} post={item} links={links} />
               ))}
             </div>

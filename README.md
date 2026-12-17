@@ -109,7 +109,11 @@ export { default } from "./docs"; // newsroom | pro | docs | bento | glass
 - 페이지마다 자신의 `canonical` · Open Graph · Twitter 카드를 가집니다 (`metadata/`).
 - 글: `BlogPosting` + `BreadcrumbList` 구조화 데이터, FAQ로 표시한 섹션이 있으면 `FAQPage` (`lib/seo/jsonld.ts`).
 - 시맨틱 마크업: `<article>` › `<section aria-labelledby>` › `<h2 id>` › `<h3 id>`, `<time datetime>`, 목차 `<nav>`.
-- `/sitemap.xml`, `/robots.txt` 자동 생성 (`app/sitemap.ts`, `app/robots.ts`).
+- `/sitemap.xml`, `/robots.txt`, `/feed.xml`(RSS), `/llms.txt`(AI 도구용 사이트 안내) 자동 생성 (`app/sitemap.ts`, `app/robots.ts`, `app/feed.xml/`, `app/llms.txt/`). 글을 발행하면 다음 빌드에서 함께 갱신됩니다.
+- 홈은 사이트 전체로 들어가는 허브입니다. H1에 사이트 이름과 주제어를 함께 두고, 주제별·상황별·추천 글·최근 글·용어·FAQ 구역마다 글과 주제로 가는 링크를 둡니다. 구조화 데이터는 `Organization` → `WebSite` → `CollectionPage`(주제, 최신 글 목록) → `FAQPage`를 한 그래프로 잇습니다.
+- 주제·전체 글 목록: `BreadcrumbList` + `CollectionPage`(글 목록 포함).
+- 글 아래 "함께 읽으면 좋은 글"은 같은 주제, 같은 묶음(예: SEO·GEO·AEO), 겹치는 태그와 낱말로 관련도를 매겨 고릅니다. 관련 없는 최신 글로 자리를 채우지 않습니다 (`lib/posts/related.ts`).
+- 모든 페이지 하단에 주제·먼저 읽으면 좋은 글·RSS로 가는 사이트 링크가 있습니다.
 - 공개 페이지는 전부 정적 생성입니다. 예전 카테고리 주소는 301로 새 주소에 연결됩니다 (`next.config.ts`).
 
 ## 폴더 구조
@@ -156,5 +160,7 @@ tests/               단위 테스트
 
 - 사이트 이름 · 도메인 · 작성자: `constant/site.ts`
 - 카테고리: `constant/categories.ts`
-- 홈 FAQ 문구: `constant/home.ts`
+- 홈 문구(H1 주제어, 상황별 읽기 안내, 핵심 용어, 글 구성, FAQ): `constant/home.ts`. 상황별 안내와 용어에는 글 주소(slug)를 적어 두며, 발행되지 않은 글은 화면에서 자동으로 빠집니다.
+- 홈과 하단의 "먼저 읽으면 좋은 글": 에디터에서 글의 "추천 글"을 켜면 실립니다 (최대 4편). 늘어놓는 주제 순서는 `constant/home.ts`의 `HOME_READING_ORDER`입니다.
+- 관련 글 추천에 쓰는 주제 묶음: `constant/categories.ts`의 `group`
 - 방문 분석(GTM): 환경 변수 `NEXT_PUBLIC_GOOGLE_TAG_MANAGER_ID` (공개 페이지에만 적용)

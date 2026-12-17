@@ -6,7 +6,7 @@ import theme from "@/designs/active";
 import { siteLinks } from "@/designs/links";
 import { ListingView } from "@/designs/views";
 import { getSiteData } from "@/lib/posts/queries";
-import { breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { breadcrumbJsonLd, collectionJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/metadata/staticMetadata";
 
 interface PageProps {
@@ -35,16 +35,25 @@ export default async function CategoryPage({ params }: PageProps) {
   const { category } = await params;
   if (!isCategoryId(category)) notFound();
   const info = getCategory(category);
+  const site = getSiteData();
 
   return (
     <>
       <JsonLd
-        data={breadcrumbJsonLd([
-          { name: "홈", path: "/" },
-          { name: info.label, path: `/${info.id}` },
-        ])}
+        data={[
+          breadcrumbJsonLd([
+            { name: "홈", path: "/" },
+            { name: info.label, path: `/${info.id}` },
+          ]),
+          collectionJsonLd({
+            path: `/${info.id}`,
+            name: `${info.label} · ${info.name}`,
+            description: info.description,
+            posts: site.posts.filter((post) => post.category === info.id),
+          }),
+        ]}
       />
-      <ListingView theme={theme} links={siteLinks} site={getSiteData()} category={category} />
+      <ListingView theme={theme} links={siteLinks} site={site} category={category} />
     </>
   );
 }
