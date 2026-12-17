@@ -12,6 +12,7 @@ import {
   getSiteData,
 } from "@/lib/posts/queries";
 import { postJsonLd } from "@/lib/seo/jsonld";
+import { getViewCount } from "@/lib/posts/views";
 import { buildPostMetadata } from "@/metadata/postMetadata";
 
 interface PageProps {
@@ -46,9 +47,10 @@ export default async function PostPage({ params }: PageProps) {
         links={siteLinks}
         site={getSiteData()}
         post={post}
-        related={getRelatedPosts(post)}
+        related={getRelatedPosts(post, 5)}
         previous={previous}
         next={next}
+        views={getViewCount(post.slug)}
       />
     </>
   );

@@ -45,11 +45,13 @@ export function ArticleView({
   related,
   previous,
   next,
+  views,
 }: ViewProps & {
   post: PostArticle;
   related: PostCard[];
   previous: PostCard | null;
   next: PostCard | null;
+  views?: number;
 }) {
   const { Shell, Article } = theme;
   return (
@@ -61,6 +63,7 @@ export function ArticleView({
         related={related}
         previous={previous}
         next={next}
+        views={views}
       />
     </Shell>
   );

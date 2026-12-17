@@ -1,9 +1,13 @@
 /**
  * 카테고리 단일 소스. 내비게이션·라우트·에디터·sitemap이 모두 이 목록을 쓴다.
+ *
+ * group은 서로 이어 읽기 좋은 주제 묶음이다. 관련 글을 고를 때
+ * 같은 묶음의 다른 주제 글(예: GEO 글 아래의 SEO·AEO 글)을 함께 추천한다.
  */
 export const CATEGORIES = [
   {
     id: "seo",
+    group: "search",
     label: "SEO",
     name: "검색엔진 최적화",
     description:
@@ -12,6 +16,7 @@ export const CATEGORIES = [
   },
   {
     id: "geo",
+    group: "search",
     label: "GEO",
     name: "생성형 엔진 최적화",
     description:
@@ -20,6 +25,7 @@ export const CATEGORIES = [
   },
   {
     id: "aeo",
+    group: "search",
     label: "AEO",
     name: "답변 엔진 최적화",
     description:
@@ -28,6 +34,7 @@ export const CATEGORIES = [
   },
   {
     id: "ux-ui",
+    group: "experience",
     label: "UX·UI",
     name: "사용자 경험·인터페이스",
     description:
@@ -36,6 +43,7 @@ export const CATEGORIES = [
   },
   {
     id: "dev",
+    group: "engineering",
     label: "DEV",
     name: "개발·AI 엔지니어링",
     description:

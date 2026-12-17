@@ -70,7 +70,7 @@ export function Article({ links, post, related }: ArticleProps) {
               이어서 읽기.
             </h2>
             <div className="pro-related__grid">
-              {related.map((item) => (
+              {related.slice(0, 3).map((item) => (
                 <PosterCard key={item.id} post={item} links={links} />
               ))}
             </div>

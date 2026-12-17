@@ -4,11 +4,11 @@
 export const SITE = {
   name: "SEO Lab Notes",
   url: "https://www.seo-blog.site",
-  /** 홈 <title> */
+  /** 홈 <title>. 검색 결과에서 잘리지 않는 길이인지 tests/home-seo.test.ts가 확인한다. */
   title: "SEO Lab Notes — SEO·GEO·AEO·UX/UI 블로그",
   tagline: "검색과 AI 답변, 그리고 사용자 경험을 기록합니다.",
   description:
-    "SEO, GEO, AEO, UX/UI를 실무 관점에서 정리하는 개인 블로그입니다. 검색엔진과 AI 답변 엔진이 이해하기 쉬운 콘텐츠 구조와, 검색 이후의 사용자 경험을 다룹니다.",
+    "SEO, GEO, AEO, UX/UI를 실무 관점에서 정리하는 개인 블로그입니다. 검색엔진과 AI 답변 엔진이 이해하기 쉬운 글 구조와 검색 이후의 사용자 경험을 다룹니다.",
   lang: "ko",
   locale: "ko_KR",
   /** JSON-LD author. 개인 이름을 쓰려면 type을 "Person"으로 바꾼다. */

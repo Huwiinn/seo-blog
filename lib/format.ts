@@ -57,3 +57,10 @@ export function formatTime(value: string | number | Date): string {
     minute: "2-digit",
   }).format(new Date(value));
 }
+
+const countFormat = new Intl.NumberFormat("ko-KR");
+
+/** 1234 → "1,234" */
+export function formatCount(value: number): string {
+  return countFormat.format(value);
+}
